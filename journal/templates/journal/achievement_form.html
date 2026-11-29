@@ -17,16 +17,24 @@
     </nav>
 
     <main class="home-content">
-        <h1>A Little Win of Mine ♡</h1>
-        <p>Every achievement deserves a place in your scrapbook.</p>
-
+        {% if is_edit %}
+            <h1>Edit My Little Win ♡</h1>
+            <p>It's okay to update your memories whenever you want.</p>
+        {% else %}
+            <h1>A Little Win of Mine ♡</h1>
+            <p>Every achievement deserves a place in your scrapbook.</p>
+        {% endif %}
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
 
             {{ form.as_p }}
 
             <button type="submit" class="home-cta">
-                Save to My Scrapbook ♡
+                {% if is_edit %}
+                    Save Changes ♡
+                {% else %}
+                    Save to My Scrapbook ♡
+                {% endif %}
             </button>
         </form>
     </main>

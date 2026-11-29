@@ -68,6 +68,11 @@
                      Remove achievement
                 </a>
 
+                <a href="{% url 'achievement_edit' achievement.pk %}"
+                    class="me-edit-link">
+                        Edit memory ✎
+                </a>
+
             </article>
 
             {% endfor %}

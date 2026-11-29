@@ -250,3 +250,36 @@ def achievement_delete(request, pk):
         'journal/achievement_delete.html',
         {'achievement': achievement}
     )
+
+@login_required
+def achievement_edit(request, pk):
+
+    achievement = get_object_or_404(
+        Achievement,
+        pk=pk,
+        user=request.user
+    )
+
+    if request.method == 'POST':
+        form = AchievementForm(
+            request.POST,
+            request.FILES,
+            instance=achievement
+        )
+
+        if form.is_valid():
+            form.save()
+            return redirect('achievement_list')
+
+    else:
+        form = AchievementForm(instance=achievement)
+
+    return render(
+        request,
+        'journal/achievement_form.html',
+        {
+            'form': form,
+            'achievement': achievement,
+            'is_edit': True
+        }
+    )
