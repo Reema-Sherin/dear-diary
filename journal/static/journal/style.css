@@ -1184,3 +1184,75 @@ body.home-page a.home-cta:hover {
     color: #b17da4;
     text-decoration: underline;
 }
+
+/* ===== PERSONAL ACHIEVEMENT TIMELINE ===== */
+
+.me-grid {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 750px;
+    margin: 0 auto;
+    padding-left: 45px;
+}
+
+/* The vertical timeline line */
+
+.me-grid::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        #e8b8d4,
+        #cbb8e8,
+        #e8b8d4
+    );
+}
+
+/* Timeline heart marker */
+
+.timeline-marker {
+    position: absolute;
+    left: 2px;
+    width: 26px;
+    height: 26px;
+    background: #fff5fb;
+    border: 2px solid #dfb7d9;
+    color: #bb88b3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    font-size: 13px;
+}
+
+/* Timeline cards */
+
+.timeline-card {
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Keep the layout mobile friendly */
+
+@media (max-width: 600px) {
+    .me-grid {
+        padding-left: 35px;
+        gap: 22px;
+    }
+
+    .me-grid::before {
+        left: 10px;
+    }
+
+    .timeline-marker {
+        left: -1px;
+    }
+}
