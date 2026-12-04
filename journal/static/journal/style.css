@@ -1256,3 +1256,73 @@ body.home-page a.home-cta:hover {
         left: -1px;
     }
 }
+
+/* ===== MOOD GARDEN ===== */
+
+.mood-garden {
+    margin: 0 auto 40px;
+    max-width: 750px;
+    padding: 25px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #fff6fb, #f3edff);
+    border: 1px solid #efdeef;
+}
+
+.mood-garden-heading {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.mood-garden-heading > span {
+    font-size: 25px;
+    color: #c28db9;
+}
+
+.mood-garden-heading h2 {
+    color: #76577f;
+    margin: 8px 0;
+}
+
+.mood-garden-heading p {
+    color: #97859c;
+    font-size: 13px;
+}
+
+.mood-summary-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+}
+
+.mood-summary-card {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 16px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #f0e3f1;
+    transition: transform 0.2s ease;
+}
+
+.mood-summary-card:hover {
+    transform: translateY(-3px);
+}
+
+.mood-name {
+    display: block;
+    color: #84668f;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.mood-count {
+    display: block;
+    color: #b18aad;
+    font-size: 12px;
+}
+
+.mood-empty {
+    text-align: center;
+    color: #98859e;
+    font-size: 13px;
+    line-height: 1.8;
+}

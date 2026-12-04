@@ -37,6 +37,53 @@
             </div>
         </header>
 
+
+<section class="mood-garden">
+
+    <div class="mood-garden-heading">
+        <span>✿</span>
+        <h2>My Mood Garden</h2>
+        <p>A little glimpse into how I've been feeling.</p>
+    </div>
+
+    {% if mood_counts %}
+
+        <div class="mood-summary-list">
+
+            {% for item in mood_counts %}
+
+                <div class="mood-summary-card">
+
+                    <span class="mood-name">
+                        {{ item.mood|capfirst }}
+                    </span>
+
+                    <span class="mood-count">
+                        {{ item.total }}
+                        {% if item.total == 1 %}
+                            entry
+                        {% else %}
+                            entries
+                        {% endif %}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="mood-empty">
+            <p>Your mood garden is waiting to bloom ♡</p>
+            <p>Record a mood in your diary to see it here.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
         {% if achievements %}
 
         <section class="me-grid">

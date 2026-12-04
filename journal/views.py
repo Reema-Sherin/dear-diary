@@ -8,6 +8,7 @@ from django.contrib.auth.decorators import login_required
 from collections import Counter
 from .forms import AchievementForm
 from django.shortcuts import get_object_or_404
+from django.db.models import Count
 
 @login_required
 def home(request):
@@ -202,11 +203,19 @@ def achievement_list(request):
         user=request.user
     ).order_by('-achieved_on')
 
-    return render(
-        request,
-        'journal/achievements.html',
-        {'achievements': achievements}
+    mood_counts = (
+        DiaryEntry.objects
+        .filter(user=request.user)
+        .exclude(mood__isnull=True)
+        .exclude(mood='')
+        .values('mood')
+        .annotate(total=Count('mood'))
+        .order_by('-total')
     )
+    return render(request, 'journal/achievements.html', {
+    'achievements': achievements,
+    'mood_counts': mood_counts,
+})
 
 @login_required
 def achievement_create(request):
