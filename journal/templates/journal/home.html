@@ -25,6 +25,8 @@
         
         <a href="{% url 'write_entry' %}">Write a Diary</a>
 
+        <a href="{% url 'todo_list' %}">My Little Plans ♡</a>
+
         <form method="POST" action="{% url 'logout' %}" class="logout-form">
             {% csrf_token %}
             <button type="submit" class="logout-button">
@@ -67,6 +69,12 @@
 
         <a href="{% url 'write_entry' %}" class="home-cta">
             Start Writing ♡
+        </a>
+
+        <a href="{% url 'todo_list' %}" class="todo-home-link">
+            <span>✦</span>
+            My Little Plans
+            <small>Little tasks, big accomplishments ♡</small>
         </a>
 
         {% else %}

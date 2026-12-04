@@ -9,6 +9,10 @@ from collections import Counter
 from .forms import AchievementForm
 from django.shortcuts import get_object_or_404
 from django.db.models import Count
+from datetime import datetime, timedelta
+from django.utils import timezone
+from .models import Todo
+from .forms import TodoForm
 
 @login_required
 def home(request):
@@ -212,9 +216,79 @@ def achievement_list(request):
         .annotate(total=Count('mood'))
         .order_by('-total')
     )
+
+    # Weekly mood chart data
+
+    today = timezone.localdate()
+    start_date = today - timedelta(days=6)
+
+    # Create the seven dates, including today
+    week_dates = [
+        start_date + timedelta(days=i)
+        for i in range(7)
+    ]
+
+    # Convert the first and last dates into timezone-aware boundaries
+    start_datetime = timezone.make_aware(
+        datetime.combine(start_date, datetime.min.time())
+    )
+
+    end_datetime = timezone.make_aware(
+        datetime.combine(today + timedelta(days=1), datetime.min.time())
+    )
+
+    # Fetch only this user's entries that have a mood
+    weekly_entries = DiaryEntry.objects.filter(
+        user=request.user,
+        created_at__gte=start_datetime,
+        created_at__lt=end_datetime
+    ).exclude(
+        mood__isnull=True
+    ).exclude(
+        mood=''
+    ).values_list(
+        'created_at',
+        'mood'
+    )
+
+    # Start with zero entries for all seven days
+    daily_counts = {
+        date: 0 for date in week_dates
+    }
+
+    # Count mood entries per local calendar date
+    for created_at, mood in weekly_entries:
+        entry_date = timezone.localtime(created_at).date()
+
+        if entry_date in daily_counts:
+            daily_counts[entry_date] += 1
+
+    # Find the maximum for scaling the chart bars
+    max_count = max(daily_counts.values(), default=0)
+
+    # Prepare data for the HTML template
+    weekly_mood_chart = []
+
+    for date in week_dates:
+
+        count = daily_counts[date]
+
+        if max_count > 0:
+            height = int((count / max_count) * 100)
+        else:
+            height = 0
+
+        weekly_mood_chart.append({
+            'day': date.strftime('%a'),
+            'date': date.strftime('%d'),
+            'count': count,
+            'height': height,
+        })
+
     return render(request, 'journal/achievements.html', {
     'achievements': achievements,
     'mood_counts': mood_counts,
+    'weekly_mood_chart': weekly_mood_chart,
 })
 
 @login_required
@@ -292,3 +366,48 @@ def achievement_edit(request, pk):
             'is_edit': True
         }
     )
+
+@login_required
+def todo_list(request):
+
+    if request.method == 'POST':
+        form = TodoForm(request.POST)
+
+        if form.is_valid():
+            todo = form.save(commit=False)
+            todo.user = request.user
+            todo.save()
+
+            return redirect('todo_list')
+
+    else:
+        form = TodoForm()
+
+    todos = Todo.objects.filter(
+        user=request.user
+    ).order_by('is_completed', 'due_date', 'created_at')
+
+    return render(
+        request,
+        'journal/todo_list.html',
+        {
+            'form': form,
+            'todos': todos
+        }
+    )
+
+@login_required
+def todo_complete(request, pk):
+
+    if request.method == 'POST':
+
+        todo = get_object_or_404(
+            Todo,
+            pk=pk,
+            user=request.user
+        )
+
+        todo.is_completed = not todo.is_completed
+        todo.save(update_fields=['is_completed'])
+
+    return redirect('todo_list')

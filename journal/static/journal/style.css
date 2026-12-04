@@ -1326,3 +1326,267 @@ body.home-page a.home-cta:hover {
     font-size: 13px;
     line-height: 1.8;
 }
+
+
+/* ===== WEEKLY MOOD CHART ===== */
+
+.weekly-chart-section {
+    max-width: 750px;
+    margin: 0 auto 40px;
+    padding: 25px;
+    background: linear-gradient(135deg, #fff8fc, #f5f0ff);
+    border: 1px solid #ecdeef;
+    border-radius: 22px;
+}
+
+.weekly-chart-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.weekly-chart-heading > span {
+    font-size: 24px;
+    color: #c49acb;
+}
+
+.weekly-chart-heading h2 {
+    color: #76577f;
+    margin: 8px 0;
+}
+
+.weekly-chart-heading p {
+    color: #99879e;
+    font-size: 13px;
+}
+
+.weekly-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    align-items: end;
+}
+
+.weekly-chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    gap: 8px;
+}
+
+.weekly-chart-count {
+    color: #92759c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.weekly-chart-track {
+    width: 100%;
+    height: 140px;
+    max-width: 48px;
+    background: #eee6f4;
+    border-radius: 20px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.weekly-chart-bar {
+    width: 100%;
+    min-height: 0;
+    background: linear-gradient(
+        to top,
+        #d9b9e8,
+        #efc5df
+    );
+    border-radius: 20px;
+    transition: height 0.4s ease;
+}
+
+.weekly-chart-day {
+    color: #80688b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.weekly-chart-date {
+    color: #aa96b1;
+    font-size: 11px;
+}
+
+.weekly-chart-note {
+    text-align: center;
+    font-size: 12px;
+    color: #a08ba6;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+.weekly-chart-empty {
+    text-align: center;
+    padding: 30px 10px;
+    color: #a08ba6;
+    line-height: 1.8;
+}
+
+.weekly-chart-empty span {
+    font-size: 30px;
+    color: #d6b5d8;
+}
+
+@media (max-width: 480px) {
+    .weekly-chart-section {
+        padding: 18px 12px;
+    }
+
+    .weekly-chart {
+        gap: 5px;
+    }
+
+    .weekly-chart-track {
+        height: 110px;
+        max-width: 34px;
+    }
+
+    .weekly-chart-day {
+        font-size: 10px;
+    }
+
+    .weekly-chart-date {
+        font-size: 10px;
+    }
+}
+
+
+/* ===== MY LITTLE PLANS ===== */
+
+.todo-container {
+    width: min(750px, calc(100% - 36px));
+    margin: 45px auto;
+    color: #76577f;
+}
+
+.todo-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.todo-heading > p:first-child {
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: #b17da4;
+}
+
+.todo-heading h1 {
+    font-size: 38px;
+}
+
+.todo-heading > p:last-child {
+    color: #98869e;
+}
+
+.todo-form-card {
+    padding: 25px;
+    border-radius: 20px;
+    background: #fffafd;
+    border: 1px solid #efdeed;
+    margin-bottom: 30px;
+}
+
+.todo-form-card h2,
+.todo-list-section h2 {
+    color: #84668f;
+}
+
+.todo-form-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #e8d8ea;
+    background: #fff;
+    margin-top: 7px;
+}
+
+.todo-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin: 13px 0;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #efe2ef;
+    box-shadow: 0 4px 15px rgba(140, 105, 150, 0.06);
+}
+
+.todo-card h3 {
+    font-size: 16px;
+    color: #76577f;
+}
+
+.todo-card p {
+    color: #a08da5;
+    font-size: 12px;
+}
+
+.todo-complete-button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    background: #eee4f7;
+    color: #806991;
+    cursor: pointer;
+}
+
+.todo-complete-button:hover {
+    background: #e4d5f1;
+}
+
+.todo-empty {
+    text-align: center;
+    padding: 30px;
+    color: #a18da5;
+    background: #fffafd;
+    border-radius: 18px;
+}
+
+@media (max-width: 480px) {
+    .todo-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .todo-heading h1 {
+        font-size: 30px;
+    }
+}
+
+.todo-home-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 25px auto;
+    padding: 20px 35px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff2f8, #f1eaff);
+    border: 1px solid #ecdced;
+    color: #80658c;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.todo-home-link:hover {
+    transform: translateY(-4px);
+}
+
+.todo-home-link span {
+    font-size: 22px;
+}
+
+.todo-home-link small {
+    color: #a18ba8;
+}

@@ -36,6 +36,8 @@ urlpatterns = [
     path('me/add/', views.achievement_create,name='achievement_create'),
     path('me/<int:pk>/delete/', views.achievement_delete, name='achievement_delete'),
     path('me/<int:pk>/edit/',views.achievement_edit,name='achievement_edit'),
+    path('todo/', views.todo_list, name='todo_list'),
+    path('todo/<int:pk>/complete/', views.todo_complete, name='todo_complete'),
 ]
 
 if settings.DEBUG:

@@ -1,5 +1,6 @@
 from django.db import models
 from django.conf import settings
+from django.contrib.auth.models import User
 
 class DiaryEntry(models.Model):
     title = models.CharField(max_length=200)
@@ -56,3 +57,24 @@ class Achievement(models.Model):
         blank=True,
         null=True
     )
+
+class Todo(models.Model):
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE
+    )
+
+    title = models.CharField(max_length=200)
+
+    due_date = models.DateField(
+        null=True,
+        blank=True
+    )
+
+    is_completed = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title

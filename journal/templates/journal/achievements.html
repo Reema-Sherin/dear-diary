@@ -38,51 +38,6 @@
         </header>
 
 
-<section class="mood-garden">
-
-    <div class="mood-garden-heading">
-        <span>✿</span>
-        <h2>My Mood Garden</h2>
-        <p>A little glimpse into how I've been feeling.</p>
-    </div>
-
-    {% if mood_counts %}
-
-        <div class="mood-summary-list">
-
-            {% for item in mood_counts %}
-
-                <div class="mood-summary-card">
-
-                    <span class="mood-name">
-                        {{ item.mood|capfirst }}
-                    </span>
-
-                    <span class="mood-count">
-                        {{ item.total }}
-                        {% if item.total == 1 %}
-                            entry
-                        {% else %}
-                            entries
-                        {% endif %}
-                    </span>
-
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-    {% else %}
-
-        <div class="mood-empty">
-            <p>Your mood garden is waiting to bloom ♡</p>
-            <p>Record a mood in your diary to see it here.</p>
-        </div>
-
-    {% endif %}
-
-</section>
 
         {% if achievements %}
 
@@ -144,6 +99,118 @@
         </section>
 
         {% endif %}
+
+<section class="mood-garden">
+
+    <div class="mood-garden-heading">
+        <span>✿</span>
+        <h2>My Mood Garden</h2>
+        <p>A little glimpse into how I've been feeling.</p>
+    </div>
+
+    {% if mood_counts %}
+
+        <div class="mood-summary-list">
+
+            {% for item in mood_counts %}
+
+                <div class="mood-summary-card">
+
+                    <span class="mood-name">
+                        {{ item.mood|capfirst }}
+                    </span>
+
+                    <span class="mood-count">
+                        {{ item.total }}
+                        {% if item.total == 1 %}
+                            entry
+                        {% else %}
+                            entries
+                        {% endif %}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="mood-empty">
+            <p>Your mood garden is waiting to bloom ♡</p>
+            <p>Record a mood in your diary to see it here.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<section class="weekly-chart-section">
+
+    <div class="weekly-chart-heading">
+        <span>✧</span>
+        <h2>My Week in Moods</h2>
+        <p>Little check-ins, one day at a time ♡</p>
+    </div>
+
+    {% if weekly_mood_chart %}
+
+        {% if mood_counts %}
+
+            <div class="weekly-chart">
+
+                {% for item in weekly_mood_chart %}
+
+                    <div class="weekly-chart-column">
+
+                        <span class="weekly-chart-count">
+                            {{ item.count }}
+                        </span>
+
+                        <div class="weekly-chart-track">
+
+                            <div
+                                class="weekly-chart-bar"
+                                style="height: {{ item.height }}%;"
+                            ></div>
+
+                        </div>
+
+                        <span class="weekly-chart-day">
+                            {{ item.day }}
+                        </span>
+
+                        <span class="weekly-chart-date">
+                            {{ item.date }}
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <p class="weekly-chart-note">
+                Each bar represents the number of diary entries
+                with a mood recorded for that day.
+            </p>
+
+        {% else %}
+
+            <div class="weekly-chart-empty">
+                <span>♡</span>
+                <p>Your week is waiting to bloom.</p>
+                <p>Record a mood in your diary to begin.</p>
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</section>
+
 
     </main>
 
