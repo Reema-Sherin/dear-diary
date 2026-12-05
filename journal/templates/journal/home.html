@@ -25,8 +25,9 @@
         
         <a href="{% url 'write_entry' %}">Write a Diary</a>
 
-        <a href="{% url 'todo_list' %}">My Little Plans ♡</a>
+        <a href="{% url 'todo_list' %}">To-do ♡</a>
 
+        <a href="{% url 'mood_calendar' %}">Mood Calendar</a>
 
         <form method="POST" action="{% url 'logout' %}" class="logout-form">
             {% csrf_token %}

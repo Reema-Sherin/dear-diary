@@ -461,3 +461,55 @@ def toggle_favourite(request, entry_id):
         entry.is_favourite = not entry.is_favourite
         entry.save(update_fields=['is_favourite'])
     return redirect('entry_detail', entry_id=entry.id)
+
+import calendar
+
+@login_required
+def mood_calendar(request):
+    today = timezone.localdate()
+    try:
+        year = int(request.GET.get('year', today.year))
+        month = int(request.GET.get('month', today.month))
+        if not (1 <= month <= 12):
+            raise ValueError
+    except ValueError:
+        year, month = today.year, today.month
+
+    # Latest mood entry for each day of the month
+    entries = DiaryEntry.objects.filter(
+        user=request.user,
+        created_at__year=year,
+        created_at__month=month,
+    ).exclude(mood='').order_by('created_at')
+
+    mood_labels = dict(DiaryEntry.MOOD_CHOICES)
+    day_moods = {}
+    for entry in entries:
+        day = timezone.localtime(entry.created_at).day
+        label = mood_labels[entry.mood]
+        day_moods[day] = {
+            'emoji': label.split()[-1],
+            'name': label.rsplit(' ', 1)[0],
+        }  # later entries overwrite earlier ones
+
+    weeks = []
+    for week in calendar.Calendar(firstweekday=0).monthdayscalendar(year, month):
+        weeks.append([
+            {
+                'day': d,
+                'mood': day_moods.get(d),
+                'is_today': (d == today.day and month == today.month and year == today.year),
+            } if d else None
+            for d in week
+        ])
+
+    prev_year, prev_month = (year, month - 1) if month > 1 else (year - 1, 12)
+    next_year, next_month = (year, month + 1) if month < 12 else (year + 1, 1)
+
+    return render(request, 'journal/mood_calendar.html', {
+        'weeks': weeks,
+        'month_name': calendar.month_name[month],
+        'year': year,
+        'prev_year': prev_year, 'prev_month': prev_month,
+        'next_year': next_year, 'next_month': next_month,
+    })

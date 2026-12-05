@@ -41,6 +41,7 @@ urlpatterns = [
     path('todo/<int:pk>/edit/', views.todo_edit, name='todo_edit'),
     path('todo/<int:pk>/delete/', views.todo_delete, name='todo_delete'),
     path('entry/<int:entry_id>/favourite/', views.toggle_favourite, name='toggle_favourite'),
+    path('mood-calendar/', views.mood_calendar, name='mood_calendar'),
 ]
 if settings.DEBUG:
     urlpatterns += static(

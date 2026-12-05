@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Calendar | Dear Diary</title>
+    <link rel="stylesheet" href="{% static 'journal/style.css' %}">
+</head>
+<body class="me-page">
+<main class="todo-container">
+    <header class="todo-heading">
+        <p>HOW YOUR DAYS HAVE FELT</p>
+        <h1>My Mood Calendar ♡</h1>
+    </header>
+
+    <section class="cal-card">
+        <div class="cal-nav">
+            <a href="?year={{ prev_year }}&month={{ prev_month }}" class="cal-arrow">‹</a>
+            <h2>{{ month_name }} {{ year }}</h2>
+            <a href="?year={{ next_year }}&month={{ next_month }}" class="cal-arrow">›</a>
+        </div>
+
+        <div class="cal-grid">
+            {% for d in "MTWTFSS" %}<div class="cal-head">{{ d }}</div>{% endfor %}
+
+            {% for week in weeks %}
+                {% for cell in week %}
+                    {% if cell %}
+                        <div class="cal-cell {% if cell.mood %}cal-filled{% endif %} {% if cell.is_today %}cal-today{% endif %}"
+                             {% if cell.mood %}title="{{ cell.mood.name }}"{% endif %}>
+                            <span class="cal-day">{{ cell.day }}</span>
+                            {% if cell.mood %}<span class="cal-emoji">{{ cell.mood.emoji }}</span>{% endif %}
+                        </div>
+                    {% else %}
+                        <div class="cal-cell cal-empty"></div>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <p class="cal-summary">
+            {% if logged_days %}
+                You logged your mood on {{ logged_days }} day{{ logged_days|pluralize }} this month ♡
+            {% else %}
+                No moods logged this month yet. Write an entry to fill it 🌷
+            {% endif %}
+        </p>
+    </section>
+
+    <a href="{% url 'home' %}" class="edit-cancel">← Back home</a>
+</main>
+</body>
+</html>
