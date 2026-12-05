@@ -1875,3 +1875,29 @@ body.home-page a.home-cta:hover {
     background: #e8d3e6;
     box-shadow: none;
 }
+
+/* ===== TAGS ===== */
+.tag-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 25px;
+    max-width: 650px;
+}
+
+.tag-chip {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: #f3e5f1;
+    color: #936c91;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.tag-chip:hover,
+.tag-active {
+    background: #e2c9e0;
+}

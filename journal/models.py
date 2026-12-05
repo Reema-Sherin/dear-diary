@@ -3,6 +3,16 @@ from django.conf import settings
 from django.contrib.auth.models import User
 from django.utils import timezone
 
+class Tag(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    name = models.CharField(max_length=30)
+
+    class Meta:
+        unique_together = ('user', 'name')
+
+    def __str__(self):
+        return self.name
+    
 class DiaryEntry(models.Model):
     title = models.CharField(max_length=200)
     content = models.TextField()
@@ -44,6 +54,7 @@ class DiaryEntry(models.Model):
     null=True
     )
     is_favourite = models.BooleanField(default=False)
+    tags = models.ManyToManyField(Tag, blank=True, related_name='entries')
 
 class Achievement(models.Model):
     user = models.ForeignKey(
@@ -92,3 +103,4 @@ class Todo(models.Model):
         )
     def __str__(self):
         return self.title
+

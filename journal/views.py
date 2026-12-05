@@ -1,6 +1,6 @@
 from django.http import request
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Achievement, DiaryEntry
+from .models import Achievement, DiaryEntry, Tag
 from django.db.models import Q
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
@@ -103,6 +103,11 @@ def get_daily_prompt():
     # The same prompt all day, changing at midnight
     return WRITING_PROMPTS[timezone.localdate().toordinal() % len(WRITING_PROMPTS)]
 
+def save_tags(entry, raw_tags, user):
+    names = {t.strip().lower()[:30] for t in raw_tags.split(',') if t.strip()}
+    tag_objects = [Tag.objects.get_or_create(user=user, name=n)[0] for n in names]
+    entry.tags.set(tag_objects)
+
 @login_required
 def write_entry(request):
     if request.method == 'POST':
@@ -113,13 +118,14 @@ def write_entry(request):
         # Receive uploaded photograph
         image = request.FILES.get('image')
 
-        DiaryEntry.objects.create(
+        entry = DiaryEntry.objects.create(
             title=title,
             content=content,
             user=request.user,
             mood=mood,
             image=image
         )
+        save_tags(entry, request.POST.get('tags', ''), request.user)
 
         return redirect('entries')
 
@@ -134,6 +140,12 @@ def diary_entries(request):
     # NEW: favourites filter
     if request.GET.get('favourites') == '1':
         entries = entries.filter(is_favourite=True)
+
+    tag = request.GET.get('tag', '').strip().lower()
+    if tag:
+        entries = entries.filter(tags__name=tag)
+
+    user_tags = Tag.objects.filter(user=request.user).order_by('name')
 
     if query:
         entries = entries.filter(
@@ -199,6 +211,7 @@ def edit_entry(request, entry_id):
                 entry.image = None
 
             entry.save()
+            save_tags(entry, request.POST.get('tags', ''), request.user)
 
             # Delete the previous physical file if replaced or removed
             if old_image and (new_image or remove_image):
@@ -210,11 +223,13 @@ def edit_entry(request, entry_id):
 
         return render(request, 'journal/edit_entry.html', {
             'entry': entry,
-            'error': error
+            'error': error,
+            'tags_text': ', '.join(t.name for t in entry.tags.all()),
         })
 
     return render(request, 'journal/edit_entry.html', {
-        'entry': entry
+        'entry': entry,
+        'tags_text': ', '.join(t.name for t in entry.tags.all()),
     })
 
 

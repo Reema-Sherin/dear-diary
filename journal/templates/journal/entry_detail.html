@@ -13,6 +13,10 @@
 
         <h1>{{ entry.title }} ♡</h1>
 
+        {% for t in entry.tags.all %}
+            <a href="{% url 'entries' %}?tag={{ t.name }}" class="tag-chip">#{{ t.name }}</a>
+        {% endfor %}
+        
         <p class="memory-date">
             {{ entry.created_at|date:"d M Y, h:i A" }}
         </p>

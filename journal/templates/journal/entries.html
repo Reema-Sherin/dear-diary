@@ -21,6 +21,12 @@
             value="{{ query }}"
         >
 
+        <div class="tag-filter">
+            {% for t in user_tags %}
+                <a href="?tag={{ t.name }}" class="tag-chip {% if t.name == active_tag %}tag-active{% endif %}">#{{ t.name }}</a>
+            {% endfor %}
+        </div>
+
         <button type="submit">Search ♡</button>
 
         {% if query %}
@@ -30,7 +36,7 @@
     </form>
 
     <a href="?favourites=1">♥ Favourites</a> · <a href="{% url 'entries' %}">All</a>
-    
+
     <p class="entries-subtitle">
         A collection of moments worth remembering
     </p>
