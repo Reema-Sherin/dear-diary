@@ -20,6 +20,14 @@
 
         <h2>A little space just for you...</h2>
 
+        <div class="prompt-card">
+            <span class="prompt-label">Today's prompt ✦</span>
+            <p id="promptText">{{ daily_prompt }}</p>
+            <button type="button" id="usePromptBtn" class="prompt-button">
+                Use this prompt ♡
+            </button>
+        </div>
+
         <form method="POST" class="write-form" enctype="multipart/form-data">
 
             {% csrf_token %}
@@ -143,6 +151,18 @@
         photoPreview.src = previewUrl;
         photoPreview.style.display = "block";
     });
+
+    document.getElementById("usePromptBtn").addEventListener("click", function () {
+        const title = document.getElementById("title");
+        const content = document.getElementById("content");
+        const prompt = document.getElementById("promptText").textContent;
+
+        if (!title.value) {
+            title.value = prompt;
+        }
+        content.focus();
+    });
+
 </script>
 
 </body>

@@ -1836,3 +1836,42 @@ body.home-page a.home-cta:hover {
     .cal-cell { padding: 3px; border-radius: 10px; }
     .cal-emoji { font-size: 17px; }
 }
+
+/* ===== DAILY PROMPT ===== */
+.prompt-card {
+    margin: 0 0 28px;
+    padding: 18px 22px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff6fb, #f3edff);
+    border: 1px dashed #dfc5df;
+    border-radius: 18px;
+}
+
+.prompt-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #b17da4;
+}
+
+.prompt-card p {
+    margin: 10px auto 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #76577f;
+}
+
+.prompt-button {
+    padding: 8px 20px;
+    font-size: 13px;
+    background: #f3e5f1;
+    color: #936c91;
+    box-shadow: none;
+}
+
+.prompt-button:hover {
+    background: #e8d3e6;
+    box-shadow: none;
+}

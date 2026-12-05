@@ -75,6 +75,34 @@ def home(request):
         'on_this_day': get_on_this_day(request.user),
     })
 
+WRITING_PROMPTS = [
+    "What made you smile today?",
+    "What is one thing you're grateful for right now?",
+    "Describe your day in three words, then explain why.",
+    "What is something you're looking forward to?",
+    "Write a letter to yourself one year from now.",
+    "What is a small win you had recently?",
+    "Who made a difference in your life this week?",
+    "What is something you'd like to let go of?",
+    "Describe a place where you feel completely at peace.",
+    "What did you learn about yourself lately?",
+    "What would make tomorrow a good day?",
+    "Write about a memory that makes you feel warm.",
+    "What are you most proud of this month?",
+    "What does your ideal slow morning look like?",
+    "What is something you wish you could tell your younger self?",
+    "How are you really feeling right now, underneath everything?",
+    "What is one thing you did for yourself today?",
+    "Write about a song, book or movie that's stuck with you lately.",
+    "What is something you're curious about?",
+    "What is one kind thing you could say to yourself today?",
+]
+
+
+def get_daily_prompt():
+    # The same prompt all day, changing at midnight
+    return WRITING_PROMPTS[timezone.localdate().toordinal() % len(WRITING_PROMPTS)]
+
 @login_required
 def write_entry(request):
     if request.method == 'POST':
@@ -95,8 +123,9 @@ def write_entry(request):
 
         return redirect('entries')
 
-    return render(request, 'journal/write.html')
-
+    return render(request, 'journal/write.html', {
+        'daily_prompt': get_daily_prompt()
+    })
 
 @login_required
 def diary_entries(request):
