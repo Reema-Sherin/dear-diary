@@ -27,7 +27,9 @@
                 Use this prompt ♡
             </button>
         </div>
-
+        
+        {% if error %}<p class="edit-error">{{ error }}</p>{% endif %}
+        
         <form method="POST" class="write-form" enctype="multipart/form-data">
 
             {% csrf_token %}

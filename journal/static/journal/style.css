@@ -1901,3 +1901,39 @@ body.home-page a.home-cta:hover {
 .tag-active {
     background: #e2c9e0;
 }
+
+/* ===== PRIVACY ===== */
+.privacy-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 18px 0 10px;
+    text-align: left;
+    font-size: 14px;
+    color: #76577f;
+    cursor: pointer;
+}
+
+.privacy-toggle input {
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: #b58ebd;
+}
+
+.privacy-updated {
+    display: block;
+    margin-bottom: 18px;
+    color: #a18da5;
+    font-size: 12px;
+}
+
+.privacy-message {
+    text-align: center;
+    padding: 10px 18px;
+    background: #f3e5f1;
+    border-radius: 14px;
+    color: #936c91;
+    font-size: 13px;
+}

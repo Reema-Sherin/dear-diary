@@ -29,6 +29,8 @@
 
         <a href="{% url 'mood_calendar' %}">Mood Calendar</a>
 
+        <a href="{% url 'privacy_settings' %}">Privacy</a>
+        
         <form method="POST" action="{% url 'logout' %}" class="logout-form">
             {% csrf_token %}
             <button type="submit" class="logout-button">

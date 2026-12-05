@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy | Dear Diary</title>
+    <link rel="stylesheet" href="{% static 'journal/style.css' %}">
+</head>
+<body class="me-page">
+    <main class="todo-container">
+        <header class="todo-heading">
+            <p>YOU'RE IN CONTROL</p>
+            <h1>Privacy ♡</h1>
+            <p>Your diary is yours. Decide what is shared, and when.</p>
+        </header>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="privacy-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <section class="todo-form-card">
+            <h2>AI features ✦</h2>
+            <p>
+                AI features (like reflections and the AI Best Friend) need to send
+                the text of your entries to an external AI service. This is
+                <strong>off by default</strong>, and nothing is sent unless you turn it on.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <label class="privacy-toggle">
+                    <input type="checkbox" name="ai_consent"
+                           {% if user_settings.ai_consent %}checked{% endif %}>
+                    I allow Dear Diary to send my entries to an AI service
+                    when I use AI features.
+                </label>
+
+                {% if user_settings.ai_consent_updated %}
+                    <small class="privacy-updated">
+                        Last changed {{ user_settings.ai_consent_updated|date:"M d, Y, g:i A" }}
+                    </small>
+                {% endif %}
+
+                <button type="submit" class="me-add-button">Save ♡</button>
+            </form>
+        </section>
+
+        <a href="{% url 'home' %}" class="edit-cancel">← Back home</a>
+    </main>
+</body>
+</html>

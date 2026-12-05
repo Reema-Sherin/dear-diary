@@ -1,6 +1,6 @@
 from django.http import request
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Achievement, DiaryEntry, Tag
+from .models import Achievement, DiaryEntry, Tag, UserSettings
 from django.db.models import Q
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
@@ -13,7 +13,18 @@ from datetime import datetime, timedelta
 from django.utils import timezone
 from .models import Todo
 from .forms import TodoForm
+from django.core.exceptions import ValidationError
+from .validators import validate_image
+from django.contrib import messages
 
+@login_required
+def reflect_on_entry(request, entry_id):
+    if not user_has_ai_consent(request.user):
+        messages.info(request, "Turn on AI features in Privacy to use this ♡")
+        return redirect('privacy_settings')
+
+    # ... AI code goes here, only reached if the user said yes ...
+    
 def get_writing_streak(user):
     dates = {
         timezone.localtime(dt).date()
@@ -117,7 +128,15 @@ def write_entry(request):
 
         # Receive uploaded photograph
         image = request.FILES.get('image')
-
+        if image:
+            try:
+                validate_image(image)
+            except ValidationError as e:
+                return render(request, 'journal/write.html', {
+                    'daily_prompt': get_daily_prompt(),
+                    'error': e.messages[0],
+                })
+        
         entry = DiaryEntry.objects.create(
             title=title,
             content=content,
@@ -197,6 +216,16 @@ def edit_entry(request, entry_id):
             # Check for a newly uploaded photograph
             new_image = request.FILES.get('image')
 
+            if new_image:
+                try:
+                    validate_image(new_image)
+                except ValidationError as e:
+                    return render(request, 'journal/edit_entry.html', {
+                        'entry': entry,
+                        'error': e.messages[0],
+                        'tags_text': ', '.join(t.name for t in entry.tags.all()),
+                    })
+                
             # Check whether the user wants to remove the photograph
             remove_image = request.POST.get('remove_image') == 'on'
 
@@ -556,4 +585,27 @@ def mood_calendar(request):
         'year': year,
         'prev_year': prev_year, 'prev_month': prev_month,
         'next_year': next_year, 'next_month': next_month,
+    })
+
+def get_user_settings(user):
+    obj, _ = UserSettings.objects.get_or_create(user=user)
+    return obj
+
+
+def user_has_ai_consent(user):
+    return get_user_settings(user).ai_consent
+
+@login_required
+def privacy_settings(request):
+    user_settings = get_user_settings(request.user)
+
+    if request.method == 'POST':
+        user_settings.ai_consent = request.POST.get('ai_consent') == 'on'
+        user_settings.ai_consent_updated = timezone.now()
+        user_settings.save()
+        messages.success(request, "Your privacy settings were saved ♡")
+        return redirect('privacy_settings')
+
+    return render(request, 'journal/privacy_settings.html', {
+        'user_settings': user_settings
     })
