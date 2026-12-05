@@ -39,6 +39,13 @@
             Delete this memory ♡
         </a>
 
+        <form method="POST" action="{% url 'toggle_favourite' entry.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="favourite-button">
+                {% if entry.is_favourite %}♥ Favourited{% else %}♡ Add to favourites{% endif %}
+            </button>
+        </form>
+
     </div>
 
     <p>

@@ -21,7 +21,7 @@ class TodoForm(forms.ModelForm):
 
     class Meta:
         model = Todo
-        fields = ['title', 'due_date']
+        fields = ['title', 'due_date', 'due_time']
 
         widgets = {
             'title': forms.TextInput(attrs={
@@ -30,5 +30,9 @@ class TodoForm(forms.ModelForm):
 
             'due_date': forms.DateInput(attrs={
                 'type': 'date'
+            }),
+
+            'due_time': forms.TimeInput(attrs={
+                'type': 'time'
             }),
         }

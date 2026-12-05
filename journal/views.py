@@ -14,11 +14,32 @@ from django.utils import timezone
 from .models import Todo
 from .forms import TodoForm
 
+def get_writing_streak(user):
+    dates = {
+        timezone.localtime(dt).date()
+        for dt in DiaryEntry.objects.filter(user=user)
+        .values_list('created_at', flat=True)
+    }
+    today = timezone.localdate()
+    # If you haven't written today yet, the streak is still alive from yesterday
+    day = today if today in dates else today - timedelta(days=1)
+    streak = 0
+    while day in dates:
+        streak += 1
+        day -= timedelta(days=1)
+    return streak
+
+def get_on_this_day(user):
+    today = timezone.localdate()
+    return DiaryEntry.objects.filter(
+        user=user,
+        created_at__month=today.month,
+        created_at__day=today.day,
+    ).exclude(created_at__year=today.year).order_by('-created_at')
+
 @login_required
 def home(request):
-    total_entries = DiaryEntry.objects.filter(
-        user=request.user
-    ).count()
+    total_entries = DiaryEntry.objects.filter(user=request.user).count()
 
     latest_entry = DiaryEntry.objects.filter(
         user=request.user
@@ -29,27 +50,30 @@ def home(request):
     ).order_by('-created_at')[:7]
 
     mood_counts = Counter(
-        entry.mood
-        for entry in recent_entries
-        if entry.mood
+        entry.mood for entry in recent_entries if entry.mood
     )
-
     mood_labels = dict(DiaryEntry.MOOD_CHOICES)
-
     mood_data = [
-        {
-            'mood': mood_labels[mood],
-            'count': count
-        }
+        {'mood': mood_labels[mood], 'count': count}
         for mood, count in mood_counts.items()
     ]
+
+    # New: reminder, streak, On This Day
+    today = timezone.localdate()
+    due_count = Todo.objects.filter(
+        user=request.user,
+        is_completed=False,
+        due_date__lte=today
+    ).count()
 
     return render(request, 'journal/home.html', {
         'total_entries': total_entries,
         'latest_entry': latest_entry,
-        'mood_data': mood_data
+        'mood_data': mood_data,
+        'due_count': due_count,
+        'streak': get_writing_streak(request.user),
+        'on_this_day': get_on_this_day(request.user),
     })
-
 
 @login_required
 def write_entry(request):
@@ -78,6 +102,10 @@ def write_entry(request):
 def diary_entries(request):
     query = request.GET.get('q', '').strip()
     entries = DiaryEntry.objects.filter(user=request.user).order_by('-created_at')
+    # NEW: favourites filter
+    if request.GET.get('favourites') == '1':
+        entries = entries.filter(is_favourite=True)
+
     if query:
         entries = entries.filter(
             Q(title__icontains=query) |
@@ -369,45 +397,67 @@ def achievement_edit(request, pk):
 
 @login_required
 def todo_list(request):
-
     if request.method == 'POST':
         form = TodoForm(request.POST)
-
         if form.is_valid():
             todo = form.save(commit=False)
             todo.user = request.user
             todo.save()
-
             return redirect('todo_list')
-
     else:
         form = TodoForm()
 
-    todos = Todo.objects.filter(
-        user=request.user
-    ).order_by('is_completed', 'due_date', 'created_at')
+    todos = Todo.objects.filter(user=request.user)
+    pending = todos.filter(is_completed=False).order_by('due_date', 'created_at')
+    completed = todos.filter(is_completed=True).order_by('-created_at')
 
-    return render(
-        request,
-        'journal/todo_list.html',
-        {
-            'form': form,
-            'todos': todos
-        }
-    )
+    total = todos.count()
+    done = completed.count()
+    progress = int(done / total * 100) if total else 0
+
+    return render(request, 'journal/todo_list.html', {
+        'form': form,
+        'pending': pending,
+        'completed': completed,
+        'progress': progress,
+        'done': done,
+        'total': total,
+    })
 
 @login_required
 def todo_complete(request, pk):
-
     if request.method == 'POST':
-
         todo = get_object_or_404(
             Todo,
             pk=pk,
             user=request.user
         )
-
         todo.is_completed = not todo.is_completed
         todo.save(update_fields=['is_completed'])
 
     return redirect('todo_list')
+
+@login_required
+def todo_edit(request, pk):
+    todo = get_object_or_404(Todo, pk=pk, user=request.user)
+    form = TodoForm(request.POST or None, instance=todo)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('todo_list')
+    return render(request, 'journal/todo_edit.html', {'form': form, 'todo': todo})
+
+
+@login_required
+def todo_delete(request, pk):
+    todo = get_object_or_404(Todo, pk=pk, user=request.user)
+    if request.method == 'POST':
+        todo.delete()
+    return redirect('todo_list')
+
+@login_required
+def toggle_favourite(request, entry_id):
+    entry = get_object_or_404(DiaryEntry, id=entry_id, user=request.user)
+    if request.method == 'POST':
+        entry.is_favourite = not entry.is_favourite
+        entry.save(update_fields=['is_favourite'])
+    return redirect('entry_detail', entry_id=entry.id)

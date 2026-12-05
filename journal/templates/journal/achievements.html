@@ -173,7 +173,7 @@
 
                             <div
                                 class="weekly-chart-bar"
-                                style="height: {{ item.height }}%;"
+                                style="--bar-height: {{ item.height|default:0 }}%;"
                             ></div>
 
                         </div>

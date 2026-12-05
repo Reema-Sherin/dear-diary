@@ -38,8 +38,10 @@ urlpatterns = [
     path('me/<int:pk>/edit/',views.achievement_edit,name='achievement_edit'),
     path('todo/', views.todo_list, name='todo_list'),
     path('todo/<int:pk>/complete/', views.todo_complete, name='todo_complete'),
+    path('todo/<int:pk>/edit/', views.todo_edit, name='todo_edit'),
+    path('todo/<int:pk>/delete/', views.todo_delete, name='todo_delete'),
+    path('entry/<int:entry_id>/favourite/', views.toggle_favourite, name='toggle_favourite'),
 ]
-
 if settings.DEBUG:
     urlpatterns += static(
         settings.MEDIA_URL,

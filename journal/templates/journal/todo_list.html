@@ -26,6 +26,11 @@
             <p>One small step at a time.</p>
         </header>
 
+        <div class="todo-progress">
+            <div class="todo-progress-bar" style="width: {{ progress }}%"></div>
+        </div>
+        <p class="todo-progress-text">{{ done }} of {{ total }} little plans completed ♡</p>
+
         <section class="todo-form-card">
 
             <h2>Add a new task ✦</h2>
@@ -43,64 +48,70 @@
         </section>
 
         <section class="todo-list-section">
+            <h2>Still to do ✦</h2>
 
-            <h2>My tasks</h2>
+            {% for todo in pending %}
+    <article class="todo-card {% if todo.is_overdue %}todo-overdue-card{% endif %}">
+        <div class="todo-details">
+            <h3>{{ todo.title }}</h3>
 
-            {% for todo in todos %}
+            {% if todo.due_date %}
+                <p>
+                    Due: {{ todo.due_date|date:"M d, Y" }}
+                    {% if todo.due_time %} at {{ todo.due_time|time:"g:i A" }}{% endif %}
+                    {% if todo.is_overdue %}
+                        <span class="todo-overdue">Overdue</span>
+                    {% endif %}
+                </p>
+            {% else %}
+                <p>No deadline</p>
+            {% endif %}
+        </div>
 
-                <article class="todo-card">
+        <div class="todo-actions">
+            <a href="{% url 'todo_edit' todo.pk %}" class="todo-edit-link">Edit</a>
 
-                    <div class="todo-details">
+            <form method="POST" action="{% url 'todo_delete' todo.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="todo-delete-button">Delete</button>
+            </form>
 
-                        <h3>
-                            {% if todo.is_completed %}
-                                <s>{{ todo.title }}</s>
-                            {% else %}
-                                {{ todo.title }}
-                            {% endif %}
-                        </h3>
+            <form method="POST" action="{% url 'todo_complete' todo.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="todo-complete-button">Complete ✓</button>
+            </form>
+        </div>
+    </article>
+{% empty %}
+    <p class="todo-empty">Nothing pending right now ♡</p>
+{% endfor %}
+        </section>
 
-                        {% if todo.due_date %}
-                            <p>
-                                Due:
-                                {{ todo.due_date|date:"M d, Y" }}
-                            </p>
-                        {% else %}
-                            <p>No deadline</p>
-                        {% endif %}
+    <section class="todo-list-section">
+        <h2>Completed 🌷</h2>
 
-                    </div>
+        {% for todo in completed %}
+            <article class="todo-card">
+                <div class="todo-details">
+                    <h3><s>{{ todo.title }}</s></h3>
 
-                    <form method="POST"
-                          action="{% url 'todo_complete' todo.pk %}">
-
-                        {% csrf_token %}
-
-                        <button type="submit"
-                                class="todo-complete-button">
-
-                            {% if todo.is_completed %}
-                                Undo
-                            {% else %}
-                                Complete ✓
-                            {% endif %}
-
-                        </button>
-
-                    </form>
-
-                </article>
-
-            {% empty %}
-
-                <div class="todo-empty">
-                    <h3>Your list is waiting to bloom ♡</h3>
-                    <p>Add your first little plan above.</p>
+                    {% if todo.due_date %}
+                        <p>Due: {{ todo.due_date|date:"M d, Y" }}</p>
+                    {% endif %}
                 </div>
 
-            {% endfor %}
+                <form method="POST" action="{% url 'todo_complete' todo.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="todo-complete-button">
+                        Undo
+                    </button>
+                </form>
+            </article>
+        {% empty %}
+            <p class="todo-empty">Your completed plans will bloom here ♡</p>
+        {% endfor %}
+    </section>
 
-        </section>
 
     </main>
 

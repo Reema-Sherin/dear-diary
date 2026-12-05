@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from django.contrib.auth.models import User
+from django.utils import timezone
 
 class DiaryEntry(models.Model):
     title = models.CharField(max_length=200)
@@ -42,6 +43,7 @@ class DiaryEntry(models.Model):
     blank=True,
     null=True
     )
+    is_favourite = models.BooleanField(default=False)
 
 class Achievement(models.Model):
     user = models.ForeignKey(
@@ -72,9 +74,21 @@ class Todo(models.Model):
         blank=True
     )
 
+    due_time = models.TimeField(
+        null=True,
+        blank=True
+    )
+
     is_completed = models.BooleanField(default=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
 
+    @property
+    def is_overdue(self):
+        return (
+            not self.is_completed
+            and self.due_date is not None
+            and self.due_date < timezone.localdate()
+        )
     def __str__(self):
         return self.title

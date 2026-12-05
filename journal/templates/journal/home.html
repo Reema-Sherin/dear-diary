@@ -27,6 +27,7 @@
 
         <a href="{% url 'todo_list' %}">My Little Plans ♡</a>
 
+
         <form method="POST" action="{% url 'logout' %}" class="logout-form">
             {% csrf_token %}
             <button type="submit" class="logout-button">
@@ -70,6 +71,29 @@
         <a href="{% url 'write_entry' %}" class="home-cta">
             Start Writing ♡
         </a>
+
+        <div class="home-highlights">
+            {% if streak %}
+                <span class="home-streak">🔥 {{ streak }}-day writing streak</span>
+            {% endif %}
+
+            {% if due_count %}
+                <a href="{% url 'todo_list' %}" class="todo-reminder">
+                    ✦ {{ due_count }} little plan{{ due_count|pluralize }} waiting for you
+                </a>
+            {% endif %}
+        </div>
+
+        {% if on_this_day %}
+            <section class="on-this-day">
+                <h2>On this day ♡</h2>
+                {% for entry in on_this_day %}
+                    <a href="{% url 'entry_detail' entry.id %}">
+                        {{ entry.title }} ({{ entry.created_at|date:"Y" }})
+                    </a>
+                {% endfor %}
+            </section>
+        {% endif %}
 
         <a href="{% url 'todo_list' %}" class="todo-home-link">
             <span>✦</span>

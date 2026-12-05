@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Plan | Dear Diary</title>
+    <link rel="stylesheet" href="{% static 'journal/style.css' %}">
+</head>
+<body class="me-page">
+    <main class="todo-container">
+        <header class="todo-heading">
+            <h1>Edit your plan ♡</h1>
+        </header>
+
+        <section class="todo-form-card">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="me-add-button">Save changes ♡</button>
+            </form>
+            <a href="{% url 'todo_list' %}" class="edit-cancel">Cancel</a>
+        </section>
+    </main>
+</body>
+</html>
