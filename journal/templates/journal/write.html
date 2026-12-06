@@ -44,6 +44,16 @@
                 required
             >
 
+            <div class="voice-box">
+                <select id="voiceLang" class="voice-lang">
+                    <option value="en-IN">English (India)</option>
+                    <option value="ml-IN">Malayalam</option>
+                    <option value="en-US">English (US)</option>
+                </select>
+                <button type="button" id="voiceBtn" class="voice-button">🎙️ Speak your entry</button>
+                <small id="voiceStatus" class="voice-status"></small>
+            </div>
+
             <label for="content">Your Thoughts</label>
 
             <textarea
@@ -168,6 +178,63 @@
         content.focus();
     });
 
+const voiceBtn = document.getElementById("voiceBtn");
+const voiceStatus = document.getElementById("voiceStatus");
+const voiceLang = document.getElementById("voiceLang");
+const contentBox = document.getElementById("content");
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (!SpeechRecognition) {
+    voiceBtn.disabled = true;
+    voiceStatus.textContent = "Voice input works in Chrome or Edge.";
+} else {
+    const recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    let listening = false;
+    let baseText = "";
+
+    voiceBtn.addEventListener("click", function () {
+        if (listening) {
+            recognition.stop();
+            return;
+        }
+        recognition.lang = voiceLang.value;
+        baseText = contentBox.value ? contentBox.value.trimEnd() + " " : "";
+        recognition.start();
+    });
+
+    recognition.onstart = function () {
+        listening = true;
+        voiceBtn.textContent = "⏹ Stop recording";
+        voiceStatus.textContent = "Listening…";
+    };
+
+    recognition.onresult = function (event) {
+        let transcript = "";
+        for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+        }
+        contentBox.value = baseText + transcript;
+    };
+
+    recognition.onerror = function (event) {
+        voiceStatus.textContent = event.error === "not-allowed"
+            ? "Please allow microphone access in your browser."
+            : "Voice error: " + event.error;
+    };
+
+    recognition.onend = function () {
+        listening = false;
+        voiceBtn.textContent = "🎙️ Speak your entry";
+        if (!voiceStatus.textContent.startsWith("Voice error") &&
+            !voiceStatus.textContent.startsWith("Please allow")) {
+            voiceStatus.textContent = "Done. You can edit the text before saving ♡";
+        }
+    };
+}
 </script>
 
 </body>
