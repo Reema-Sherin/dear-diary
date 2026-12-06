@@ -92,20 +92,39 @@ Covers access control between users, the AI consent gate, tags, favourites and i
 
 ## 📸 Screenshots
 
+### Login
+![Dear Diary Login](screenshots/login.jpeg)
+
 ### Homepage
-![Dear Diary Homepage](screenshots/homepage.png)
+![Dear Diary Homepage](screenshots/home.jpeg)
 
 ### Write Diary
-![Write Diary Page](screenshots/write.png)
+![Write Diary Page](screenshots/write_entry.jpeg)
 
 ### My Memories
-![My Memories Page](screenshots/memories.png)
+![My Memories Page](screenshots/entries.jpeg)
 
 ### Entry Details
-![Diary Entry Details](screenshots/entrydetails.png)
+![Diary Entry Details](screenshots/entry_details.jpeg)
 
-### Mood Analytics
-![Mood Analytics](screenshots/moodchart.png)
+### ME
+![ME](screenshots/ME.jpeg)
+
+### To-Do List
+![To-Do List](screenshots/to_do.jpeg)
+
+### Mood Calender
+![Mood Calender](screenshots/mood_calender.jpeg)
+
+### Ask Your Diary
+![Ask Your Diary](screenshots/ask_your_diary.jpeg)
+
+### Reflection
+![Reflection](screenshots/reflection.jpeg)
+
+### Privacy
+![Privacy](screenshots/privacy.jpeg)
+
 ## 👩‍💻 Developer
 
 **Reema Sherin**, B.Tech Computer Science and Engineering student
