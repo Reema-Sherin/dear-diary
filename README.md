@@ -73,7 +73,14 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Set up your own local environment variables, including the Django `SECRET_KEY`. Do not upload your `.env` file or share secret credentials.
+Copy `.env.example` to `.env` and set your own secret key:
+
+```bash
+copy .env.example .env
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Paste the generated key as `DJANGO_SECRET_KEY` in `.env`. Never commit `.env`.
 
 ### 5. Apply migrations
 

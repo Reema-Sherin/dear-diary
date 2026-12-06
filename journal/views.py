@@ -234,9 +234,17 @@ def save_tags(entry, raw_tags, user):
 @login_required
 def write_entry(request):
     if request.method == 'POST':
-        title = request.POST.get('title')
-        content = request.POST.get('content')
+        title = request.POST.get('title', '').strip()
+        content = request.POST.get('content', '').strip()
         mood = request.POST.get('mood', '')
+        if mood not in dict(DiaryEntry.MOOD_CHOICES):
+            mood = ''
+
+        if not title or not content:
+            return render(request, 'journal/write.html', {
+                'daily_prompt': get_daily_prompt(),
+                'error': "Please add a title and your thoughts ♡",
+            })
 
         # Receive uploaded photograph
         image = request.FILES.get('image')
@@ -248,7 +256,7 @@ def write_entry(request):
                     'daily_prompt': get_daily_prompt(),
                     'error': e.messages[0],
                 })
-        
+
         entry = DiaryEntry.objects.create(
             title=title,
             content=content,
@@ -290,7 +298,9 @@ def diary_entries(request):
 
     context = {
         'entries': entries,
-        'query': query
+        'query': query,
+        'user_tags': user_tags,
+        'active_tag': tag,
     }
 
     return render(
@@ -323,6 +333,8 @@ def edit_entry(request, entry_id):
         title = request.POST.get('title', '').strip()
         content = request.POST.get('content', '').strip()
         mood = request.POST.get('mood', '')
+        if mood not in dict(DiaryEntry.MOOD_CHOICES):
+            mood = ''
 
         if title and content:
 
