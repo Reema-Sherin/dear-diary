@@ -2005,3 +2005,37 @@ body.home-page a.home-cta:hover {
     color: #a18da5;
     font-size: 12px;
 }
+
+/* ===== ASK YOUR DIARY ===== */
+.todo-form-card input[name="question"] {
+    margin-bottom: 14px;
+}
+
+.source-list {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px dashed #e9d7e8;
+    text-align: left;
+}
+
+.source-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 6px 0;
+    font-size: 13px;
+}
+
+.source-list a {
+    color: #80658c;
+    text-decoration: none;
+}
+
+.source-list a:hover {
+    text-decoration: underline;
+}
+
+.source-list span {
+    color: #a18da5;
+}

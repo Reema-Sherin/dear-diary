@@ -133,3 +133,10 @@ class UserSettings(models.Model):
 
     def __str__(self):
         return f"Settings for {self.user}"
+
+class EntryEmbedding(models.Model):
+    entry = models.OneToOneField(
+        DiaryEntry, on_delete=models.CASCADE, related_name='embedding'
+    )
+    vector = models.JSONField()
+    updated_at = models.DateTimeField(auto_now=True)

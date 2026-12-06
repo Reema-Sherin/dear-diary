@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Your Diary | Dear Diary</title>
+    <link rel="stylesheet" href="{% static 'journal/style.css' %}">
+</head>
+<body class="me-page">
+    <main class="todo-container">
+        <header class="todo-heading">
+            <p>YOUR MEMORIES, SEARCHABLE</p>
+            <h1>Ask Your Diary ♡</h1>
+            <p>Ask in your own words. Only the most relevant entries are used.</p>
+        </header>
+
+        <section class="todo-form-card">
+            <form method="POST" id="askForm">
+                {% csrf_token %}
+                <input type="text" name="question" value="{{ question }}"
+                       placeholder="e.g. What made me happy recently?" maxlength="500" required>
+                <button type="submit" class="me-add-button" id="askBtn">Ask ♡</button>
+            </form>
+        </section>
+
+        {% if answer %}
+            <section class="reflection-card">
+                <span class="prompt-label">From your diary ✦</span>
+                <p>{{ answer|linebreaksbr }}</p>
+                <small>Written by a local AI from the entries below. It can be wrong, so check the sources ♡</small>
+
+                <ul class="source-list">
+                    {% for e in sources %}
+                        <li>
+                            <a href="{% url 'entry_detail' e.id %}">{{ e.title }}</a>
+                            <span>{{ e.created_at|date:"d M Y" }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+        {% if ask_error %}
+            <p class="edit-error">{{ ask_error }}</p>
+        {% endif %}
+
+        <a href="{% url 'home' %}" class="edit-cancel">← Back home</a>
+    </main>
+
+    <script>
+    document.getElementById("askForm").addEventListener("submit", function () {
+        const btn = document.getElementById("askBtn");
+        btn.disabled = true;
+        btn.textContent = "Searching your diary…";
+    });
+    </script>
+</body>
+</html>

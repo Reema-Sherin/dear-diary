@@ -31,6 +31,8 @@
 
         <a href="{% url 'privacy_settings' %}">Privacy</a>
         
+        <a href="{% url 'ask_diary' %}">Ask Your Diary</a>
+        
         <form method="POST" action="{% url 'logout' %}" class="logout-form">
             {% csrf_token %}
             <button type="submit" class="logout-button">
