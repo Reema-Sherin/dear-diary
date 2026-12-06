@@ -1969,3 +1969,39 @@ body.home-page a.home-cta:hover {
     color: #a18da5;
     font-size: 12px;
 }
+
+/* ===== AI REFLECTION ===== */
+.reflect-button {
+    padding: 10px 22px;
+    font-size: 14px;
+    background: #f3e5f1;
+    color: #936c91;
+    box-shadow: none;
+}
+
+.reflect-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.reflection-card {
+    margin: 30px 0 10px;
+    padding: 22px 26px;
+    text-align: left;
+    background: linear-gradient(135deg, #fff6fb, #f3edff);
+    border: 1px dashed #dfc5df;
+    border-radius: 18px;
+}
+
+.reflection-card p {
+    margin: 12px 0;
+    max-width: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #76577f;
+}
+
+.reflection-card small {
+    color: #a18da5;
+    font-size: 12px;
+}

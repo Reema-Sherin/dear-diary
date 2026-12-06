@@ -43,6 +43,7 @@ urlpatterns = [
     path('entry/<int:entry_id>/favourite/', views.toggle_favourite, name='toggle_favourite'),
     path('mood-calendar/', views.mood_calendar, name='mood_calendar'),
     path('privacy/', views.privacy_settings, name='privacy_settings'),
+    path('entry/<int:entry_id>/reflect/', views.reflect_on_entry, name='reflect_on_entry'),
 ]
 if settings.DEBUG:
     urlpatterns += static(

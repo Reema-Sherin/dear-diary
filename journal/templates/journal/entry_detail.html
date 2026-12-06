@@ -43,6 +43,11 @@
             Delete this memory ♡
         </a>
 
+        <form method="POST" action="{% url 'reflect_on_entry' entry.id %}" id="reflectForm" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="reflect-button" id="reflectBtn">✦ Reflect</button>
+        </form>
+
         <form method="POST" action="{% url 'toggle_favourite' entry.id %}" style="display:inline;">
             {% csrf_token %}
             <button type="submit" class="favourite-button">
@@ -50,11 +55,31 @@
             </button>
         </form>
 
+        {% if reflection %}
+            <section class="reflection-card">
+                <span class="prompt-label">A little reflection ✦</span>
+                <p>{{ reflection|linebreaksbr }}</p>
+                <small>Written by AI. It can be wrong, so take what helps and leave the rest ♡</small>
+            </section>
+        {% endif %}
+
+        {% if reflect_error %}
+            <p class="edit-error">{{ reflect_error }}</p>
+        {% endif %}
+
     </div>
 
     <p>
         <a href="{% url 'entries' %}">← Back to My Memories</a>
     </p>
+
+    <script>
+    document.getElementById("reflectForm")?.addEventListener("submit", function () {
+        const btn = document.getElementById("reflectBtn");
+        btn.disabled = true;
+        btn.textContent = "Reflecting…";
+    });
+    </script>
 
 </body>
 </html>
