@@ -113,8 +113,8 @@ Covers access control between users, the AI consent gate, tags, favourites and i
 ### To-Do List
 ![To-Do List](screenshots/to_do.jpeg)
 
-### Mood Calender
-![Mood Calender](screenshots/mood_calender.jpeg)
+### Mood Calendar
+![Mood Calendar](screenshots/mood_calender.jpeg)
 
 ### Ask Your Diary
 ![Ask Your Diary](screenshots/ask_your_diary.jpeg)
