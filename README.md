@@ -1,22 +1,94 @@
 # Dear Diary ♡
 
-A personal journaling web application built with Django, designed to help users record their thoughts, preserve memories, and reflect on their emotions.
-
-## 🌷 About the Project
-
-Dear Diary is a web-based journaling application that provides users with a personal space to write and manage diary entries. It includes mood tracking and visual mood analytics to help users reflect on their emotional journey.
-
-The project is being developed as a learning experience to explore full-stack web development and gradually integrate AI-powered features.
+A private, AI-assisted journaling web app built with Django. Write entries, track your moods, and ask questions about your own diary, with the AI running **locally on your computer**, so your entries never leave your machine.
 
 ## ✨ Features
 
-- **User Authentication:** Sign up, log in, and log out.
-- **Create Diary Entries:** Write and save personal thoughts and memories.
-- **Manage Entries:** View, edit, and delete diary entries.
-- **Mood Tracking:** Associate moods with diary entries.
-- **Mood Analytics:** Visualize mood distribution across the latest seven diary entries using a doughnut chart.
-- **Image Uploads:** Attach images to diary entries.
-- **Search Memories:** Search diary entries using keywords.
+**Journaling**
+- Sign up, log in, and keep a private diary (every query is scoped to the logged-in user)
+- Write, edit, delete and search entries, with optional photos
+- Moods, tags and favourites
+- Voice journaling using the browser's speech recognition (editable text before saving)
+- Daily writing prompts
+
+**Insights**
+- Mood doughnut chart, weekly mood chart and a monthly mood calendar
+- Writing streaks and "On this day" memories
+
+**Personal space**
+- "My Little Plans": a to-do list with due dates, overdue indicators and a progress bar
+- "ME": an achievements timeline with photos
+
+**AI (local, opt-in)**
+- **Reflect:** a short, gentle reflection on a single entry
+- **Ask Your Diary:** ask questions in plain English. Relevant entries are found with embeddings, and the answer lists the entries it used
+
+## 🔒 Privacy and AI design
+
+- **Opt-in:** AI features are off by default. Every AI view checks the user's consent before doing anything.
+- **Local model:** text is processed by [Ollama](https://ollama.com) on your own machine. No API key and no cost.
+- **Per-user retrieval:** embeddings are stored per entry, and searches only ever look at the logged-in user's entries.
+- **Grounded answers:** Ask Your Diary only sees the top matching entries and shows its sources, so answers can be checked.
+- **Safety:** prompts tell the model not to diagnose or give medical advice, and to respond with care and encourage reaching out if an entry suggests distress.
+- **Uploads:** photos are limited to 5 MB and verified as real images; files are deleted when their entry is deleted.
+- **Voice input:** uses the browser's built-in speech service (Chrome or Edge), which may send audio to the browser vendor. No audio is stored by this app.
+
+## 🛠️ Tech stack
+
+Python, Django, SQLite, HTML/CSS/JavaScript, Chart.js, Ollama (`llama3.2:3b` for text, `nomic-embed-text` for embeddings), NumPy
+
+## 🚀 Run locally
+
+```bash
+git clone https://github.com/Reema-Sherin/dear-diary.git
+cd dear-diary
+python -m venv env
+env\Scripts\activate
+python -m pip install -r requirements.txt
+```
+
+Create your settings file and add a secret key:
+
+```bash
+copy .env.example .env
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Paste the key as `DJANGO_SECRET_KEY` in `.env`, then:
+
+```bash
+python manage.py migrate
+python manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/`.
+
+### Optional: enable the AI features
+
+1. Install [Ollama](https://ollama.com).
+2. Pull the models:
+   ```bash
+   ollama pull llama3.2:3b
+   ollama pull nomic-embed-text
+   ```
+3. In the app, open **Privacy** and turn on AI features.
+
+Replies take roughly 10 to 40 seconds on a laptop CPU. A 16 GB machine runs the 3B model comfortably.
+
+## ✅ Tests
+
+```bash
+python manage.py test
+```
+
+Covers access control between users, the AI consent gate, tags, favourites and input validation.
+
+## ⚠️ Limitations
+
+- The AI runs locally, so it can't be used on a hosted demo.
+- Embeddings are stored as JSON and compared in Python. That's fine for a personal diary but wouldn't scale to many users (a vector database such as pgvector would be the next step).
+- Ask Your Diary searches by meaning, not by date.
+- Small local models can make mistakes, so the app shows its sources.
 
 ## 📸 Screenshots
 
@@ -33,88 +105,8 @@ The project is being developed as a learning experience to explore full-stack we
 ![Diary Entry Details](screenshots/entrydetails.png)
 
 ### Mood Analytics
-![Dear Diary Homepage](screenshots/moodchart.png)
-
-
-## 🛠️ Technologies Used
-
-- **Backend:** Python, Django
-- **Frontend:** HTML, CSS, JavaScript
-- **Database:** SQLite
-- **Visualization:** Chart.js
-- **Version Control:** Git and GitHub
-
-## 🚀 Run Locally
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Reema-Sherin/dear-diary.git
-cd dear-diary
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv env
-```
-
-Activate it on Windows:
-
-```bash
-env\Scripts\activate
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure environment variables
-
-Copy `.env.example` to `.env` and set your own secret key:
-
-```bash
-copy .env.example .env
-python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-```
-
-Paste the generated key as `DJANGO_SECRET_KEY` in `.env`. Never commit `.env`.
-
-### 5. Apply migrations
-
-```bash
-python manage.py migrate
-```
-
-### 6. Start the development server
-
-```bash
-python manage.py runserver
-```
-
-Open `http://127.0.0.1:8000/` in your browser.
-
-## 🔮 Future Enhancements
-
-The following features are planned for future development:
-
-- AI Best Friend – an AI-powered journaling companion.
-- Ask Your Diary – search and retrieve information from previous diary entries using natural language.
-- Voice journaling and speech-to-text.
-- To-do list with in-app reminders.
-- Personal achievements and milestones scrapbook.
-- Enhanced privacy and security features.
-
-## 📌 Project Status
-
-Currently under active development. New features and improvements are being added progressively.
-
+![Mood Analytics](screenshots/moodchart.png)
 ## 👩‍💻 Developer
 
-**Reema Sherin**
-
-B.Tech Computer Science and Engineering Student
-
-[GitHub Profile](https://github.com/Reema-Sherin)
+**Reema Sherin**, B.Tech Computer Science and Engineering student
+[GitHub](https://github.com/Reema-Sherin)
