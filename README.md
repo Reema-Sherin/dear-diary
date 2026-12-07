@@ -2,6 +2,8 @@
 
 A private, AI-assisted journaling web app built with Django. Write entries, track your moods, and ask questions about your own diary, with the AI running **locally on your computer**, so your entries never leave your machine.
 
+🎥 [Watch the 2-minute demo](https://youtu.be/c60XsaeQvX4)
+
 ## 💭 Why I built this
 
 Journaling has always been where I find peace, but once college got busy, I struggled to find the time to sit down and write. I wanted a way to simply speak my thoughts and have them saved, even on the busiest days.
