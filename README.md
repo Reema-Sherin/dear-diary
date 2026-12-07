@@ -2,6 +2,12 @@
 
 A private, AI-assisted journaling web app built with Django. Write entries, track your moods, and ask questions about your own diary, with the AI running **locally on your computer**, so your entries never leave your machine.
 
+## 💭 Why I built this
+
+Journaling has always been where I find peace, but once college got busy, I struggled to find the time to sit down and write. I wanted a way to simply speak my thoughts and have them saved, even on the busiest days.
+
+Dear Diary grew from that idea: voice journaling for hectic days, daily prompts and streaks to keep the habit alive, and a private AI that runs on my own laptop so my most personal writing never leaves it.
+
 ## ✨ Features
 
 **Journaling**
