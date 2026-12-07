@@ -4,6 +4,8 @@ A private, AI-assisted journaling web app built with Django. Write entries, trac
 
 🎥 [Watch the 2-minute demo](https://youtu.be/c60XsaeQvX4)
 
+🌐 [Try the live demo](https://reemah.pythonanywhere.com) (login: `demo` / `demo-pass-123`; AI features run locally, so watch the video for those)
+
 ## 💭 Why I built this
 
 Journaling has always been where I find peace, but once college got busy, I struggled to find the time to sit down and write. I wanted a way to simply speak my thoughts and have them saved, even on the busiest days.
