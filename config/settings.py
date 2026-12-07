@@ -141,3 +141,7 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 TIME_ZONE = 'Asia/Kolkata'
+
+DEMO_MODE = os.getenv('DEMO_MODE', 'False') == 'True'
+STATIC_ROOT = BASE_DIR / 'staticfiles'   # only if you don't already have it
+CSRF_TRUSTED_ORIGINS = [o for o in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if o]

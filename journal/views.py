@@ -19,6 +19,7 @@ from django.contrib import messages
 import requests
 from .models import EntryEmbedding
 from .ai import index_entry, index_missing, find_similar, OLLAMA_URL, CHAT_MODEL
+from django.conf import settings
 
 REFLECT_SYSTEM_PROMPT = """You are a warm, gentle journaling companion inside a personal diary app.
 The user will share one diary entry. Write a short reflection (about 120-180 words) that:
@@ -33,6 +34,9 @@ trust or a local helpline right away."""
 
 @login_required
 def reflect_on_entry(request, entry_id):
+    if settings.DEMO_MODE:
+        messages.info(request, "AI features run locally on my laptop. Watch the demo video to see them ♡")
+        return redirect('home')
     # 1. Consent gate first: nothing is processed without opt-in
     if not user_has_ai_consent(request.user):
         messages.info(request, "Turn on AI features in Privacy to use this ♡")
@@ -90,6 +94,9 @@ Rules:
 
 @login_required
 def ask_diary(request):
+    if settings.DEMO_MODE:
+        messages.info(request, "AI features run locally on my laptop. Watch the demo video to see them ♡")
+        return redirect('home')
     if not user_has_ai_consent(request.user):
         messages.info(request, "Turn on AI features in Privacy to use this ♡")
         return redirect('privacy_settings')
@@ -335,6 +342,7 @@ def edit_entry(request, entry_id):
         mood = request.POST.get('mood', '')
         if mood not in dict(DiaryEntry.MOOD_CHOICES):
             mood = ''
+        
 
         if title and content:
 
@@ -412,7 +420,8 @@ def delete_entry(request, entry_id):
     })
 
 def signup(request):
-
+    if settings.DEMO_MODE:
+        return redirect('login')
     if request.method == 'POST':
 
         form = UserCreationForm(request.POST)
